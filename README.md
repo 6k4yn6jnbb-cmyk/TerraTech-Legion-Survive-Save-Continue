@@ -4,6 +4,10 @@ An unofficial Windows mod that adds persistent Save/Continue support to **Surviv
 
 The mod can preserve and reconstruct the player's Tech, elapsed run progression, scheduler and boss history, level and partial XP, score, rerolls, loose inventory, unopened crates, earned reward opportunities, and banned-block state. Press **F8** during supported gameplay to create an immutable checkpoint, then use the in-game Survive Run Menu to continue or revisit saved runs.
 
+## Download
+
+Download `TerraTech-Legion-Survive-Save-Continue-v0.7.0.zip` from the [v0.7.0 release](https://github.com/6k4yn6jnbb-cmyk/TerraTech-Legion-Survive-Save-Continue/releases/tag/v0.7.0). The steps below refer to the files inside that ZIP.
+
 ## Important disclaimer
 
 > This is an unofficial hobby mod. It has been tested on one PC and one Steam account. Support for other accounts has only been simulated offline. It may stop working after game updates. Back up your files before installing. Install and use at your own risk. No compatibility guarantees or ongoing support are promised.
@@ -16,7 +20,7 @@ The installer refuses other builds instead of attempting an unsafe installation.
 
 ## What changed in 0.7.0
 
-Earlier versions contained one player's Steam folder, so saving and Continue were not expected to work for anyone else. Version 0.7.0 finds your own folder at runtime. It also protects against a base-game bug at player level 50, removes the limits that could stop saves on long runs, and explains refused saves. See [RELEASE-NOTES.md](RELEASE-NOTES.md).
+Earlier versions contained one player's Steam folder, so saving and Continue were not expected to work for anyone else. Version 0.7.0 finds your own folder at runtime. It also protects against a base-game bug at player level 50, removes the limits that could stop saves on long runs, and explains refused saves. See the [v0.7.0 release notes](https://github.com/6k4yn6jnbb-cmyk/TerraTech-Legion-Survive-Save-Continue/releases/tag/v0.7.0).
 
 ## Required dependency: UE4SS
 
