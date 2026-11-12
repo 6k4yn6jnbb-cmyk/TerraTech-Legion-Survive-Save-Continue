@@ -1,36 +1,152 @@
-TerraTech Legion Survive Save/Continue v0.6.4
+# TerraTech Legion Survive Save/Continue v0.7.0
 
-Save Survive runs with F8, Continue Latest or an earlier checkpoint, or start a fresh run with a saved Tech. This release supersedes v0.5.9.
+An unofficial Windows mod that adds persistent Save/Continue support to **Survive** mode in TerraTech Legion.
 
-## Changes
+The mod can preserve and reconstruct the player's Tech, elapsed run progression, scheduler and boss history, level and partial XP, score, rerolls, loose inventory, unopened crates, earned reward opportunities, and banned-block state. Press **F8** during supported gameplay to create an immutable checkpoint, then use the in-game Survive Run Menu to continue or revisit saved runs.
 
-- Banned-block and tag row names now use Unreal FName-style ASCII case-insensitive comparison. Stable block GUID remains authoritative. Case-only differences such as `HWK_Sniper_marksman` / `HWK_Sniper_Marksman` resolve without rewriting saved spelling. Missing identities, genuine conflicts and ambiguous matches still fail before mutation.
-- Includes the intervening inventory GUID/FName identity fixes, corrected MasterBlockTable traversal, and optional cumulative run-summary statistics. Legacy checkpoints remain supported; unavailable historical statistics are not fabricated.
+## Important disclaimer
 
-## Validation and limits
+> This is an unofficial hobby mod. It has been tested on one PC and one Steam account. Support for other accounts has only been simulated offline. It may stop working after game updates. Back up your files before installing. Install and use at your own risk. No compatibility guarantees or ongoing support are promised.
 
-- October 26, 2026 acceptance: Tech, progression and inventory Continue passed; F8 checkpoint publication passed; staged ban persistence passed.
-- The latest session committed core restoration with 16 coordinator events, staged 57 banned blocks / 8 tags, and saved them with `PASS:STAGED_PENDING_PRESERVED blocks=57 tags=8`.
-- Native activation of those 57 bans was **not exercised**: the session never reached an applicable reward-selection/shop constructor. No ban terminal/refusal event occurred. This is neither a demonstrated activation success nor evidence of a runtime ban-restoration defect. An earlier 0.6.1 trace successfully activated 56 blocks / 8 tags; that is separate evidence.
-- All 275 pre-existing checkpoint-owned files matched their recorded hashes. Two new five-file checkpoint packages were created. The latest checkpoint held level 33 and loose inventory of 19 identities / total quantity 33.
-- The separately reported driver issue is outside this mod's acceptance verdict. This release does not claim to fix it or establish its cause.
-- Tested on one Windows PC and one exact game executable; other builds and machines are unverified. Visible post-Continue filtering for the latest 57-ban state remains unverified.
+The mod is locked to the TerraTech Legion executable with SHA-256:
 
-## Installation
+`4F592D0D111C85A923DB2A38A5558A436595B7498D60E7AAA510B42FBEFF35E6`
 
-Requires Windows, TerraTech Legion and UE4SS installed separately. Extract the entire ZIP, close the game, open PowerShell in the extracted folder, and run:
+The installer refuses other builds instead of attempting an unsafe installation.
+
+## What changed in 0.7.0
+
+Earlier versions contained one player's Steam folder, so saving and Continue were not expected to work for anyone else. Version 0.7.0 finds your own folder at runtime. It also protects against a base-game bug at player level 50, removes the limits that could stop saves on long runs, and explains refused saves. See [RELEASE-NOTES.md](RELEASE-NOTES.md).
+
+## Required dependency: UE4SS
+
+UE4SS is **not included** in this ZIP. Install it separately before installing the mod:
+
+<https://github.com/UE4SS-RE/RE-UE4SS/releases>
+
+This mod was tested with UE4SS reporting `v3.0.1 Beta #0`, Git SHA `f58e8f84`. Other UE4SS versions have not been tested. UE4SS must be installed in TerraTech Legion's `TerraTech_Legion\Binaries\Win64` directory and must provide:
+
+`ue4ss\Mods\mods.txt`
+
+Follow UE4SS's own installation instructions. UE4SS and TerraTech Legion are not redistributed by this package.
+
+## Back up first
+
+Close TerraTech Legion. Back up these locations if they exist:
+
+1. Saved mod runs and checkpoints:
+
+   `%LOCALAPPDATA%\TerraTech_Legion\LegionSuspendContinue`
+
+2. Existing copy of the mod:
+
+   `<TerraTech Legion>\TerraTech_Legion\Binaries\Win64\ue4ss\Mods\LegionSurviveResume`
+
+The installer also creates a transactional backup of any replaced `LegionSurviveResume` mod. It does not delete saved runs.
+
+## Install
+
+1. Install UE4SS and confirm `ue4ss\Mods\mods.txt` exists.
+2. Extract this entire ZIP to a normal folder. Do not run scripts from inside the ZIP viewer.
+3. Close TerraTech Legion.
+4. Open PowerShell in the extracted `TerraTech-Legion-Survive-Save-Continue-v0.7.0` folder.
+5. Verify the download:
+
+   ```powershell
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\Verify-Package.ps1"
+   ```
+
+6. Install:
+
+   ```powershell
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\Install-LegionSurviveResume.ps1"
+   ```
+
+The installer searches the normal Steam installation and all Steam libraries listed in `libraryfolders.vdf`.
+
+If automatic discovery fails, pass either the TerraTech Legion folder or its binary directory:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\Verify-Package.ps1"
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\Install-LegionSurviveResume.ps1"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\Install-LegionSurviveResume.ps1" -GameDirectory "D:\SteamLibrary\steamapps\common\TerraTech Legion"
 ```
 
-For an existing mod, add `-ReplaceExisting`; it backs up and replaces the prior mod transactionally. If automatic Steam discovery fails, add `-GameDirectory "D:\SteamLibrary\steamapps\common\TerraTech Legion"` using your own path. See README.md for backup, usage and uninstall instructions. UE4SS and game files are not included.
+Replace the example drive/path with your own Steam library.
 
-Unofficial hobby mod, supplied as-is without compatibility guarantees or promised ongoing support. Back up your saved runs before installing.
+### If another version is already installed
 
-This is shared as a hobby project without compatibility guarantees or promised maintenance.
+The installer refuses to overwrite an existing `LegionSurviveResume` folder unless explicitly authorized.
 
-If you report a problem, please include your exact TerraTech Legion game version, UE4SS version, and relevant logs.
+- Preferred: use the existing version's uninstaller first.
+- Or install with transactional replacement:
 
-The mod is provided as-is for other players who may find it useful.
+  ```powershell
+  powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\Install-LegionSurviveResume.ps1" -ReplaceExisting
+  ```
+
+`-ReplaceExisting` backs up the complete previous mod and `mods.txt` before swapping files. If validation or installation fails, the transaction rolls back.
+
+## Save a Survive run
+
+1. Play Survive normally.
+2. Leave shop/modification screens and wait until normal gameplay is active.
+3. Press **F8** once.
+4. Wait for the **Run Saved** notification.
+
+The save is accepted only when the run is in a supported, coherent state. Saves are refused during boss fights and in the shop, and the message tells you why.
+
+Checkpoints are stored below:
+
+`%LOCALAPPDATA%\TerraTech_Legion\LegionSuspendContinue`
+
+## Continue and manage runs
+
+Start the normal Survive flow and select a Pilot, World, and difficulty. The Run Menu provides:
+
+- **Continue Latest** — load the newest checkpoint for the selected Pilot, World, and difficulty.
+- **Load Previous Run** — select an earlier run and checkpoint.
+- **Start With Saved Tech** — begin fresh Survive progression using a Tech from a saved checkpoint.
+- **Start New Run** — launch ordinary fresh Survive.
+
+**Restart the game before using Continue again** if you have already started a run in this session. The menu tells you when a restart is needed.
+
+For Continue, the saved Tech appears first. Progression and the remaining state are reconstructed shortly afterward; a visible pause can occur during restoration. Do not press F8 while Continue is still restoring. The mod refuses saves until the transaction has fully committed.
+
+Checkpoints are immutable. Saving after Continue appends a new checkpoint to the same run instead of replacing earlier checkpoints.
+
+## Uninstall
+
+Close TerraTech Legion, then run from this extracted folder:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\Uninstall-LegionSurviveResume.ps1"
+```
+
+The uninstaller validates the installed immutable files and the exact backup before changing anything. It restores the pre-install mod and `mods.txt` state transactionally. Known runtime state such as `inventory-mode.txt` is handled separately. Unexpected modifications to executable or script files cause a safe refusal.
+
+Saved runs and checkpoints are intentionally retained. To remove them, back them up and delete them manually only after you are certain they are no longer needed.
+
+## Known limitations
+
+- Tested on one Windows PC, one Steam account, and one exact TerraTech Legion executable build. Reports from other accounts are welcome.
+- Steam only. Other storefront versions have not been tested.
+- Tested with one UE4SS v3.0.1-compatible build; other UE4SS builds are unverified.
+- Each game update switches the mod off safely until a matching version is released. The mod tells you in game when this happens.
+- Runs are scoped to their Pilot, World, and difficulty.
+- Continue needs a fresh game launch once a run has started in that session.
+- Continue reconstruction can cause a visible pause.
+- Natural early crate-type generation may occur before the game's applicable block-selection ban map is initialized.
+
+## Package contents
+
+- `Mod\LegionSurviveResume\` — exact 0.7.0 gameplay payload
+- `Install-LegionSurviveResume.ps1` — transactional portable installer
+- `Uninstall-LegionSurviveResume.ps1` — transactional rollback/uninstaller
+- `Verify-Package.ps1` — offline payload and checksum verification
+- `package-manifest.json` — exact runtime hashes and supported executable hash
+- `RELEASE-NOTES.md` — 0.7.0 changes and tested scope
+- `THIRD-PARTY-NOTICES.md` — dependency information
+- `SHA256SUMS.txt` — hashes of distributable files
+
+## Support expectations
+
+This is shared as a hobby project without compatibility guarantees or promised maintenance. Include the exact game version, UE4SS version, and relevant logs if you report a problem.
