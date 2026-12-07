@@ -1,4 +1,4 @@
-# TerraTech Legion Survive Save/Continue v0.7.0
+# TerraTech Legion Survive Save/Continue v0.7.1
 
 An unofficial Windows mod that adds persistent Save/Continue support to **Survive** mode in TerraTech Legion.
 
@@ -6,22 +6,29 @@ The mod can preserve and reconstruct the player's Tech, elapsed run progression,
 
 ## Download
 
-Download `TerraTech-Legion-Survive-Save-Continue-v0.7.0.zip` from the [v0.7.0 release](https://github.com/6k4yn6jnbb-cmyk/TerraTech-Legion-Survive-Save-Continue/releases/tag/v0.7.0). The steps below refer to the files inside that ZIP.
+Download `TerraTech-Legion-Survive-Save-Continue-v0.7.1.zip` from the [v0.7.1 release](https://github.com/6k4yn6jnbb-cmyk/TerraTech-Legion-Survive-Save-Continue/releases/tag/v0.7.1). The steps below refer to the files inside that ZIP.
 
 ## Important disclaimer
 
 > This is an unofficial hobby mod. It has been tested on one PC and one Steam account. Support for other accounts has only been simulated offline. It may stop working after game updates. Back up your files before installing. Install and use at your own risk. No compatibility guarantees or ongoing support are promised.
 
-The mod is locked to the TerraTech Legion executable with SHA-256:
+The mod is locked to the TerraTech Legion executable from the December 6, 2026 game update (Steam build 26564510), SHA-256:
 
-`4F592D0D111C85A923DB2A38A5558A436595B7498D60E7AAA510B42FBEFF35E6`
+`F18E98750E15459632510479BAD088736FBC7CA5A14B1575C25984CFCB93AAB5`
 
 The installer refuses other builds instead of attempting an unsafe installation.
 
-## What changed in 0.7.0
+## What changed in 0.7.1
 
-Earlier versions contained one player's Steam folder, so saving and Continue were not expected to work for anyone else. Version 0.7.0 finds your own folder at runtime. It also protects against a base-game bug at player level 50, removes the limits that could stop saves on long runs, and explains refused saves. See the [v0.7.0 release notes](https://github.com/6k4yn6jnbb-cmyk/TerraTech-Legion-Survive-Save-Continue/releases/tag/v0.7.0).
+Version 0.7.1 makes the mod work with the December 6, 2026 game update. Earlier versions switch themselves off on that update. Features are the same as 0.7.0. The update also fixed the game's level-50 XP bug, so the mod's safeguard for it now has nothing to do. See the [v0.7.1 release notes](https://github.com/6k4yn6jnbb-cmyk/TerraTech-Legion-Survive-Save-Continue/releases/tag/v0.7.1).
 
+**Checkpoints saved before the update** must be converted once before Continue can load them. Close the game and run:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\Convert-Checkpoints-To-0.7.1.ps1"
+```
+
+It copies your whole checkpoint folder first (next to it, named `LegionSuspendContinue-backup-<date>`). Then it changes only the game-version record in each checkpoint. Without converting, those checkpoints are refused.
 ## Required dependency: UE4SS
 
 UE4SS is **not included** in this ZIP. Install it separately before installing the mod:
@@ -53,7 +60,7 @@ The installer also creates a transactional backup of any replaced `LegionSurvive
 1. Install UE4SS and confirm `ue4ss\Mods\mods.txt` exists.
 2. Extract this entire ZIP to a normal folder. Do not run scripts from inside the ZIP viewer.
 3. Close TerraTech Legion.
-4. Open PowerShell in the extracted `TerraTech-Legion-Survive-Save-Continue-v0.7.0` folder.
+4. Open PowerShell in the extracted `TerraTech-Legion-Survive-Save-Continue-v0.7.1` folder.
 5. Verify the download:
 
    ```powershell
@@ -142,12 +149,13 @@ Saved runs and checkpoints are intentionally retained. To remove them, back them
 
 ## Package contents
 
-- `Mod\LegionSurviveResume\` — exact 0.7.0 gameplay payload
+- `Mod\LegionSurviveResume\` — exact 0.7.1 gameplay payload
 - `Install-LegionSurviveResume.ps1` — transactional portable installer
 - `Uninstall-LegionSurviveResume.ps1` — transactional rollback/uninstaller
+- `Convert-Checkpoints-To-0.7.1.ps1` — one-time conversion of checkpoints saved before the December 2026 update
 - `Verify-Package.ps1` — offline payload and checksum verification
 - `package-manifest.json` — exact runtime hashes and supported executable hash
-- `RELEASE-NOTES.md` — 0.7.0 changes and tested scope
+- `RELEASE-NOTES.md` — 0.7.1 changes and tested scope
 - `THIRD-PARTY-NOTICES.md` — dependency information
 - `SHA256SUMS.txt` — hashes of distributable files
 
