@@ -1,4 +1,4 @@
-# TerraTech Legion Survive Save/Continue v0.7.1
+# TerraTech Legion Survive Save/Continue v0.7.2
 
 An unofficial Windows mod that adds persistent Save/Continue support to **Survive** mode in TerraTech Legion.
 
@@ -6,7 +6,7 @@ The mod can preserve and reconstruct the player's Tech, elapsed run progression,
 
 ## Download
 
-Download `TerraTech-Legion-Survive-Save-Continue-v0.7.1.zip` from the [v0.7.1 release](https://github.com/6k4yn6jnbb-cmyk/TerraTech-Legion-Survive-Save-Continue/releases/tag/v0.7.1). The steps below refer to the files inside that ZIP.
+Download `TerraTech-Legion-Survive-Save-Continue-v0.7.2.zip` from the [v0.7.2 release](https://github.com/6k4yn6jnbb-cmyk/TerraTech-Legion-Survive-Save-Continue/releases/tag/v0.7.2). The steps below refer to the files inside that ZIP.
 
 ## Important disclaimer
 
@@ -18,9 +18,16 @@ The mod is locked to the TerraTech Legion executable from the December 6, 2026 g
 
 The installer refuses other builds instead of attempting an unsafe installation.
 
-## What changed in 0.7.1
+## What changed in 0.7.2
 
-Version 0.7.1 makes the mod work with the December 6, 2026 game update. Earlier versions switch themselves off on that update. Features are the same as 0.7.0. The update also fixed the game's level-50 XP bug, so the mod's safeguard for it now has nothing to do. See the [v0.7.1 release notes](https://github.com/6k4yn6jnbb-cmyk/TerraTech-Legion-Survive-Save-Continue/releases/tag/v0.7.1).
+Version 0.7.2 fixes F8 saving and Continue on the December 6, 2026 game update, and gives the Run Menu a new look. See [RELEASE-NOTES.md](RELEASE-NOTES.md).
+
+- **F8 saving works again.** v0.7.1 refused every save with "run could not be saved".
+- **Continue works again.** The update's new pilot loadout replaced your saved Tech, so v0.7.1 refused to continue. The mod now turns the loadout off only while it continues a saved run.
+- **Run tiles in the Run Menu.** Each run and save shows the game's own run card with level, time, threat and planet.
+- **Tech picture on each tile.** New F8 saves store a picture of your Tech, shown on the tile. Saves made before 0.7.2 show your pilot instead. This picture has not been tested in the live game yet.
+
+Version 0.7.1 made the mod work with the December 6, 2026 game update. Earlier versions switch themselves off on that update.
 
 **Checkpoints saved before the update** must be converted once before Continue can load them. Close the game and run:
 
@@ -60,7 +67,7 @@ The installer also creates a transactional backup of any replaced `LegionSurvive
 1. Install UE4SS and confirm `ue4ss\Mods\mods.txt` exists.
 2. Extract this entire ZIP to a normal folder. Do not run scripts from inside the ZIP viewer.
 3. Close TerraTech Legion.
-4. Open PowerShell in the extracted `TerraTech-Legion-Survive-Save-Continue-v0.7.1` folder.
+4. Open PowerShell in the extracted `TerraTech-Legion-Survive-Save-Continue-v0.7.2` folder.
 5. Verify the download:
 
    ```powershell
@@ -118,6 +125,8 @@ Start the normal Survive flow and select a Pilot, World, and difficulty. The Run
 - **Start With Saved Tech** — begin fresh Survive progression using a Tech from a saved checkpoint.
 - **Start New Run** — launch ordinary fresh Survive.
 
+Each run and save in the menu has a tile showing its level, time, threat and planet, with a picture of your Tech for saves made with 0.7.2 or later.
+
 **Restart the game before using Continue again** if you have already started a run in this session. The menu tells you when a restart is needed.
 
 For Continue, the saved Tech appears first. Progression and the remaining state are reconstructed shortly afterward; a visible pause can occur during restoration. Do not press F8 while Continue is still restoring. The mod refuses saves until the transaction has fully committed.
@@ -149,13 +158,13 @@ Saved runs and checkpoints are intentionally retained. To remove them, back them
 
 ## Package contents
 
-- `Mod\LegionSurviveResume\` — exact 0.7.1 gameplay payload
+- `Mod\LegionSurviveResume\` — exact 0.7.2 gameplay payload
 - `Install-LegionSurviveResume.ps1` — transactional portable installer
 - `Uninstall-LegionSurviveResume.ps1` — transactional rollback/uninstaller
 - `Convert-Checkpoints-To-0.7.1.ps1` — one-time conversion of checkpoints saved before the December 2026 update
 - `Verify-Package.ps1` — offline payload and checksum verification
 - `package-manifest.json` — exact runtime hashes and supported executable hash
-- `RELEASE-NOTES.md` — 0.7.1 changes and tested scope
+- `RELEASE-NOTES.md` — 0.7.2 changes and tested scope
 - `THIRD-PARTY-NOTICES.md` — dependency information
 - `SHA256SUMS.txt` — hashes of distributable files
 
