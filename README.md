@@ -1,4 +1,4 @@
-# TerraTech Legion Survive Save/Continue v0.7.2
+# TerraTech Legion Survive Save/Continue v0.7.3
 
 An unofficial Windows mod that adds persistent Save/Continue support to **Survive** mode in TerraTech Legion.
 
@@ -6,36 +6,33 @@ The mod can preserve and reconstruct the player's Tech, elapsed run progression,
 
 ## Download
 
-Download `TerraTech-Legion-Survive-Save-Continue-v0.7.2.zip` from the [v0.7.2 release](https://github.com/6k4yn6jnbb-cmyk/TerraTech-Legion-Survive-Save-Continue/releases/tag/v0.7.2). The steps below refer to the files inside that ZIP.
+Download `TerraTech-Legion-Survive-Save-Continue-v0.7.3.zip` from the [v0.7.3 release](https://github.com/6k4yn6jnbb-cmyk/TerraTech-Legion-Survive-Save-Continue/releases/tag/v0.7.3). The steps below refer to the files inside that ZIP.
 
 ## Important disclaimer
 
 > This is an unofficial hobby mod. It has been tested on one PC and one Steam account. Support for other accounts has only been simulated offline. It may stop working after game updates. Back up your files before installing. Install and use at your own risk. No compatibility guarantees or ongoing support are promised.
 
-The mod is locked to the TerraTech Legion executable from the December 6, 2026 game update (Steam build 26564510), SHA-256:
+The mod is locked to the TerraTech Legion executable from the December 15, 2026 game update (Steam build 27383199), SHA-256:
 
-`F18E98750E15459632510479BAD088736FBC7CA5A14B1575C25984CFCB93AAB5`
+`5BE6481921163ED68C25D6C3F713C933C71A1E8991E9B5DE2CFD1D8899CE8884`
 
 The installer refuses other builds instead of attempting an unsafe installation.
 
-## What changed in 0.7.2
+## What changed in 0.7.3
 
-Version 0.7.2 fixes F8 saving and Continue on the December 6, 2026 game update, and gives the Run Menu a new look. See [RELEASE-NOTES.md](RELEASE-NOTES.md).
+Version 0.7.3 makes the mod work with the December 15, 2026 game update. Version 0.7.2 and earlier switch themselves off on that update. See [RELEASE-NOTES.md](RELEASE-NOTES.md).
 
-- **F8 saving works again.** v0.7.1 refused every save with "run could not be saved".
-- **Continue works again.** The update's new pilot loadout replaced your saved Tech, so v0.7.1 refused to continue. The mod now turns the loadout off only while it continues a saved run.
-- **Run tiles in the Run Menu.** Each run and save shows the game's own run card with level, time, threat and planet.
-- **Tech picture on each tile.** New F8 saves store a picture of your Tech, shown on the tile. Saves made before 0.7.2 show your pilot instead. This picture has not been tested in the live game yet.
+- **Works on the new game version.** F8 saving and Continue were tested live on it.
+- **Your existing checkpoints load as they are.** Saves made with 0.7.1 or 0.7.2 need no conversion, and nothing in your checkpoint folder is changed.
+- **F8 is never silent.** If a future game update switches the mod off, F8 shows "Save mod disabled: this game version is not supported yet" every time you press it.
 
-Version 0.7.1 made the mod work with the December 6, 2026 game update. Earlier versions switch themselves off on that update.
-
-**Checkpoints saved before the update** must be converted once before Continue can load them. Close the game and run:
+**Checkpoints saved before December 6, 2026** (with 0.7.0 or earlier) must still be converted once. Close the game and run:
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\Convert-Checkpoints-To-0.7.1.ps1"
 ```
 
-It copies your whole checkpoint folder first (next to it, named `LegionSuspendContinue-backup-<date>`). Then it changes only the game-version record in each checkpoint. Without converting, those checkpoints are refused.
+It copies your whole checkpoint folder first (next to it, named `LegionSuspendContinue-backup-<date>`). Then it changes only the game-version record in each checkpoint.
 ## Required dependency: UE4SS
 
 UE4SS is **not included** in this ZIP. Install it separately before installing the mod:
@@ -67,7 +64,7 @@ The installer also creates a transactional backup of any replaced `LegionSurvive
 1. Install UE4SS and confirm `ue4ss\Mods\mods.txt` exists.
 2. Extract this entire ZIP to a normal folder. Do not run scripts from inside the ZIP viewer.
 3. Close TerraTech Legion.
-4. Open PowerShell in the extracted `TerraTech-Legion-Survive-Save-Continue-v0.7.2` folder.
+4. Open PowerShell in the extracted `TerraTech-Legion-Survive-Save-Continue-v0.7.3` folder.
 5. Verify the download:
 
    ```powershell
@@ -150,7 +147,7 @@ Saved runs and checkpoints are intentionally retained. To remove them, back them
 - Tested on one Windows PC, one Steam account, and one exact TerraTech Legion executable build. Reports from other accounts are welcome.
 - Steam only. Other storefront versions have not been tested.
 - Tested with one UE4SS v3.0.1-compatible build; other UE4SS builds are unverified.
-- Each game update switches the mod off safely until a matching version is released. The mod tells you in game when this happens.
+- Each game update switches the mod off safely until a matching version is released. The mod tells you in game when this happens, and F8 repeats the message.
 - Runs are scoped to their Pilot, World, and difficulty.
 - Continue needs a fresh game launch once a run has started in that session.
 - Continue reconstruction can cause a visible pause.
@@ -158,13 +155,13 @@ Saved runs and checkpoints are intentionally retained. To remove them, back them
 
 ## Package contents
 
-- `Mod\LegionSurviveResume\` — exact 0.7.2 gameplay payload
+- `Mod\LegionSurviveResume\` — exact 0.7.3 gameplay payload
 - `Install-LegionSurviveResume.ps1` — transactional portable installer
 - `Uninstall-LegionSurviveResume.ps1` — transactional rollback/uninstaller
 - `Convert-Checkpoints-To-0.7.1.ps1` — one-time conversion of checkpoints saved before the December 2026 update
 - `Verify-Package.ps1` — offline payload and checksum verification
 - `package-manifest.json` — exact runtime hashes and supported executable hash
-- `RELEASE-NOTES.md` — 0.7.2 changes and tested scope
+- `RELEASE-NOTES.md` — 0.7.3 changes and tested scope
 - `THIRD-PARTY-NOTICES.md` — dependency information
 - `SHA256SUMS.txt` — hashes of distributable files
 
