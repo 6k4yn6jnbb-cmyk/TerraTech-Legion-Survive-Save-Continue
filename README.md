@@ -1,4 +1,4 @@
-# TerraTech Legion Survive Save/Continue v0.7.3
+# TerraTech Legion Survive Save/Continue v0.7.4
 
 An unofficial Windows mod that adds persistent Save/Continue support to **Survive** mode in TerraTech Legion.
 
@@ -6,7 +6,7 @@ The mod can preserve and reconstruct the player's Tech, elapsed run progression,
 
 ## Download
 
-Download `TerraTech-Legion-Survive-Save-Continue-v0.7.3.zip` from the [v0.7.3 release](https://github.com/6k4yn6jnbb-cmyk/TerraTech-Legion-Survive-Save-Continue/releases/tag/v0.7.3). The steps below refer to the files inside that ZIP.
+Download `TerraTech-Legion-Survive-Save-Continue-v0.7.4.zip` from the [v0.7.4 release](https://github.com/6k4yn6jnbb-cmyk/TerraTech-Legion-Survive-Save-Continue/releases/tag/v0.7.4). The steps below refer to the files inside that ZIP.
 
 ## Important disclaimer
 
@@ -18,12 +18,13 @@ The mod is locked to the TerraTech Legion executable from the December 15, 2026 
 
 The installer refuses other builds instead of attempting an unsafe installation.
 
-## What changed in 0.7.3
+## What changed in 0.7.4
 
-Version 0.7.3 makes the mod work with the December 15, 2026 game update. Version 0.7.2 and earlier switch themselves off on that update. See [RELEASE-NOTES.md](RELEASE-NOTES.md).
+Version 0.7.4 fixes Continue for saves that had an unopened reward crate waiting. In 0.7.3 those saves could rebuild your Tech but start the run over at level 1. See [RELEASE-NOTES.md](RELEASE-NOTES.md).
 
-- **Works on the new game version.** F8 saving and Continue were tested live on it.
-- **Your existing checkpoints load as they are.** Saves made with 0.7.1 or 0.7.2 need no conversion, and nothing in your checkpoint folder is changed.
+- **Saves with a waiting crate continue normally.** Your checkpoints were never changed, so saves that failed in 0.7.3 now load.
+- **The failure message is harder to miss.** If a run cannot be restored, the message repeats three times.
+- **Works on the December 15, 2026 game version.** Saves from 0.7.1, 0.7.2 and 0.7.3 load as they are.
 - **F8 is never silent.** If a future game update switches the mod off, F8 shows "Save mod disabled: this game version is not supported yet" every time you press it.
 
 **Checkpoints saved before December 6, 2026** (with 0.7.0 or earlier) must still be converted once. Close the game and run:
@@ -64,7 +65,7 @@ The installer also creates a transactional backup of any replaced `LegionSurvive
 1. Install UE4SS and confirm `ue4ss\Mods\mods.txt` exists.
 2. Extract this entire ZIP to a normal folder. Do not run scripts from inside the ZIP viewer.
 3. Close TerraTech Legion.
-4. Open PowerShell in the extracted `TerraTech-Legion-Survive-Save-Continue-v0.7.3` folder.
+4. Open PowerShell in the extracted `TerraTech-Legion-Survive-Save-Continue-v0.7.4` folder.
 5. Verify the download:
 
    ```powershell
@@ -155,13 +156,13 @@ Saved runs and checkpoints are intentionally retained. To remove them, back them
 
 ## Package contents
 
-- `Mod\LegionSurviveResume\` — exact 0.7.3 gameplay payload
+- `Mod\LegionSurviveResume\` — exact 0.7.4 gameplay payload
 - `Install-LegionSurviveResume.ps1` — transactional portable installer
 - `Uninstall-LegionSurviveResume.ps1` — transactional rollback/uninstaller
 - `Convert-Checkpoints-To-0.7.1.ps1` — one-time conversion of checkpoints saved before the December 2026 update
 - `Verify-Package.ps1` — offline payload and checksum verification
 - `package-manifest.json` — exact runtime hashes and supported executable hash
-- `RELEASE-NOTES.md` — 0.7.3 changes and tested scope
+- `RELEASE-NOTES.md` — 0.7.4 changes and tested scope
 - `THIRD-PARTY-NOTICES.md` — dependency information
 - `SHA256SUMS.txt` — hashes of distributable files
 
